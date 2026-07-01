@@ -19,7 +19,7 @@ import { DataTable } from "@/components/refine-ui/data-table/data-table";
 import { ShowButton } from "@/components/refine-ui/buttons/show";
 
 import { Subject } from "@/types";
-import {Depaartment_option} from "@/constants";
+import { DEPARTMENT_OPTIONS } from "@/constants";
 
 const SubjectsList = () => {
 const [search, setSearch] = useState("")
@@ -50,8 +50,8 @@ const [search, setSearch] = useState("")
                 },
                 {
                     id: "department",
-                    accessorKey: "department",
-                    size: 150,
+                    accessorKey: "department.name",
+                    size: 200,
                     header: () => <p className="column-title">Department</p>,
                     cell: ({ getValue }) => (
                         <Badge variant="secondary">{getValue<string>()}</Badge>
@@ -129,9 +129,9 @@ permanent:[... departmentFlter , ... searchFlte]
             <SelectItem   value='all'>
                  all departments
             </SelectItem>
-            {Depaartment_option.map(e=>(
+            {DEPARTMENT_OPTIONS.map(e=>(
                 <SelectItem  key={e.value}  value={e.value}>
-                    {e.lable}
+                    {e.label}
                     </SelectItem>
             ))}
         </SelectContent>

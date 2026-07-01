@@ -17,6 +17,7 @@ import {BookOpen, Home} from "lucide-react";
 import {Layout} from "@/components/refine-ui/layout/layout.tsx";
 import SubjectsList from "@/pages/subjects/List.tsx";
 import SubjectCreat from "@/pages/subjects/Create.tsx";
+import.meta.env.VITE_BACKEND_BASAE_URL
 
 function App() {
   return (

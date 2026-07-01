@@ -1,29 +1,44 @@
-import { BaseRecord, DataProvider, GetListParams, GetListResponse } from "@refinedev/core";
-import {mockSubjects} from '../constants/mockSubjects.ts'
-export const dataProvider: DataProvider = {
-  getList: async <TData extends BaseRecord = BaseRecord>({resource,}: GetListParams):
-      Promise<GetListResponse<TData>> => {
+import {createDataProvider, CreateDataProviderOptions} from "@refinedev/rest";
+import {BACKEND_BASE_URL} from "@/constants";
+import {ListResponse} from "@/types";
 
-    if (resource !== "subjects") {
-      return { data: [] as TData[], total: 0 };
-    }
+const option: CreateDataProviderOptions = {
+  getList: {
+    getEndpoint: ({ resource }) => resource,
 
-    return {
-      data: mockSubjects as unknown as TData[],
-      total: mockSubjects.length
-    };
-  },
+    buildQueryParams: async ({ pagination, filters ,resource}) => {
+const page = pagination?.currentPage??1
+      const pageSize=pagination?.pageSize ?? 10
+      const params :Record<string, string|number> ={page ,limit:pageSize}
+      filters?.forEach((filter)=> { const field = 'field' in  filter ? filter.field :""
+        const value = String(filter.value)
+        if (resource == 'subjects'){
+          if (field == 'department') params.department = value
+          if (field == 'name'|| field == "code") params.search = value
 
-  getOne: async () => {
-    throw new Error("This function is not present in rock");
-  },
-  create: async () => {
-    throw new Error("This function is not present in rock");
-  },update: async ()  => {
-    throw new Error("This function is not present in rock");
-  },
-  deleteOne: async ()  => {
-    throw new Error("This function is not present in rock");
-  },
-getApiUrl:()=>''
-}
+        }})
+return params
+
+    },
+    mapResponse: async (response) => {
+      const payload :ListResponse = await response.json();
+      return payload.data ?? []
+    },
+    getTotalCount: async (response) => {
+      const payload :ListResponse = await response.json();
+      return payload.pagination?.total?? payload.data?.length ?? 0 ;
+    },
+
+
+  }
+
+
+};
+
+
+const { dataProvider } = createDataProvider(
+     BACKEND_BASE_URL,option
+);
+
+
+export {dataProvider}
