@@ -397,7 +397,7 @@ body {
   }
 
   .class-view {
-    @apply container mx-auto pb-8 px-2 sm:px-4;
+    @apply container   mx-auto pb-8 px-2 sm:px-4;
   }
 
   .class-form-card {

@@ -1,6 +1,6 @@
 import {createDataProvider, CreateDataProviderOptions} from "@refinedev/rest";
 import {BACKEND_BASE_URL} from "@/constants";
-import {ListResponse} from "@/types";
+import {CreateResponse, ListResponse} from "@/types";
 
 const option: CreateDataProviderOptions = {
   getList: {
@@ -30,7 +30,16 @@ return params
     },
 
 
-  }
+  },
+    create :{
+        getEndpoint: ({ resource }) => resource,
+        buildQueryParams: async ({variables}) => variables ,
+        mapResponse: async (response) => {
+            const json :CreateResponse = await response.json();
+            return json.data ?? []
+        },
+
+    }
 
 
 };
