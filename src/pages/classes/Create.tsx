@@ -89,14 +89,13 @@ resource: 'subjects',
         }
 
     });
-    const subjects = subjectsQuery?.data || []
-    const subjectsLoading = subjectsQuery.isLoading || []
+    const subjects = subjectsQuery?.data?.data || []
+    const subjectsLoading = subjectsQuery.isLoading
 
-    const teachers = subjectsQuery?.data || []
-    const teachersLoading = subjectsQuery.isLoading || []
+    const teachers = teachersQuery?.data?.data || []
+    const teachersLoading = teachersQuery.isLoading
 
-    const bannerPublicId =  form.watch('bannerCldPubId')
-
+    const bannerPublicId = form.watch('bannerCldPubId')
     return (
         <CreateView className="class-view ">
             <Breadcrumb/>

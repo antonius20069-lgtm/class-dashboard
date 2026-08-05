@@ -275,7 +275,7 @@ const ClassesList = () => {
                             </SelectContent>
                         </Select>
 
-                        <CreateButton resource="classes" />
+                        <CreateButton  />
                     </div>
                 </div>
             </div>
